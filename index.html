@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Critique Field Manual</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="booting">
+
+  <!-- PARTICLE BACKGROUND -->
+  <canvas id="field"></canvas>
+
+  <!-- CINEMATIC BOOT SEQUENCE -->
+  <section id="boot">
+    <p class="boot-title">CRITIQUE ENGINE</p>
+    <p class="boot-line">Initializing observation matrix…</p>
+    <p class="boot-line">Scanning assumptions…</p>
+    <p class="boot-line">Calibrating insight dials…</p>
+    <p class="boot-line">Preparing experiments…</p>
+    <p class="boot-prompt">Press any key or move mouse to continue</p>
+  </section>
+
+  <!-- HEADER -->
+  <header class="top">
+    <h1 class="title" data-tooltip="The medium is the message.">Critique Field Manual</h1>
+    <span id="systemStatus">observing</span>
+  </header>
+
+  <!-- MAIN SYSTEM -->
+  <main id="system" style="opacity:0;">
+
+    <!-- SCATTERED CRITIQUE CARDS -->
+    <section class="cards">
+      <div class="card card-witness" data-mode="witness">
+        <div class="glyph">👁️</div>
+        <h2 class="card-title">Witness</h2>
+        <p class="card-def">Observe exactly what appears; no assumptions.</p>
+        <span class="card-mantra">Notice, don't infer.</span>
+      </div>
+
+      <div class="card card-system" data-mode="system">
+        <div class="glyph">⚙️</div>
+        <h2 class="card-title">Name the System</h2>
+        <p class="card-def">Identify the rules, logic, and structure behind the work.</p>
+        <span class="card-mantra">What patterns repeat?</span>
+      </div>
+
+      <div class="card card-assumption" data-mode="assumption">
+        <div class="glyph">❓</div>
+        <h2 class="card-title">Assumption Check</h2>
+        <p class="card-def">What does this assume about the viewer or context?</p>
+        <span class="card-mantra">Reveal hidden expectations.</span>
+      </div>
+
+      <div class="card card-experiment" data-mode="experiment">
+        <div class="glyph">🧪</div>
+        <h2 class="card-title">Next Experiment</h2>
+        <p class="card-def">Pick one small change to test immediately.</p>
+        <span class="card-mantra">Try one thing.</span>
+      </div>
+    </section>
+
+    <!-- SYSTEM READOUT -->
+    <section class="readout">
+      <p id="output">Begin by witnessing. Let the work show itself.</p>
+    </section>
+
+    <!-- STUDIO RHYTHM -->
+    <section class="rhythm">
+      <label>
+        Studio Rhythm
+        <input type="range" id="tempo" min="0" max="100" value="65">
+      </label>
+      <div class="tempo-bar">
+        <div id="tempo-progress"></div>
+      </div>
+      <div class="tempo-labels">
+        <span>FAST</span>
+        <span>SLOW</span>
+      </div>
+    </section>
+
+    <!-- CALIBRATION DIALS -->
+    <section class="dials">
+      <p class="label">Calibration Axes</p>
+      <div class="dial">
+        <label>Clarity</label>
+        <input type="range" min="0" max="100" value="40" data-axis="clarity">
+      </div>
+      <div class="dial">
+        <label>Bias</label>
+        <input type="range" min="0" max="100" value="55" data-axis="bias">
+      </div>
+      <div class="dial">
+        <label>Precision</label>
+        <input type="range" min="0" max="100" value="30" data-axis="precision">
+      </div>
+    </section>
+
+  </main>
+
+  <!-- HIDDEN MANTRAS -->
+  <footer id="mantras">
+    <span class="mantra hover">Name what the work is doing — not what you would do.</span>
+    <span class="mantra idle">Ship early. Revise honestly. Iterate aggressively.</span>
+    <span class="mantra experiment">One next experiment.</span>
+    <span class="mantra tempo">Fast. Then slow.</span>
+  </footer>
+
+  <!-- TRASH BIN -->
+  <div id="trash-bin" title="Drag particles here or click to clear">🗑️</div>
+
+  <script src="script.js"></script>
+</body>
+</html>

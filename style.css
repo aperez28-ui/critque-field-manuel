@@ -1,0 +1,181 @@
+:root {
+  --bg: #0b0b0b;
+  --fg: #f2f2f2;
+  --muted: rgba(255,255,255,0.35);
+  --accent: #7df9ff;
+  --accent-alt: #ff7a7a;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Courier New', monospace;
+  background: var(--bg);
+  color: var(--fg);
+  overflow-x: hidden;
+  line-height: 1.4;
+  transition: background 0.5s ease;
+}
+
+/* ---------------- PARTICLE BACKGROUND ---------------- */
+#field {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  background: radial-gradient(ellipse at center, rgba(255,255,255,0.01) 0%, transparent 70%);
+}
+
+/* ---------------- BOOT SEQUENCE ---------------- */
+#boot {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 0.4rem;
+  background: #000;
+  color: var(--fg);
+  font-family: monospace;
+  z-index: 10;
+}
+
+.boot-title { font-size: 1rem; letter-spacing: 0.3em; margin-bottom: 1rem; opacity:0; animation:fadeIn 0.6s forwards 0.5s; }
+.boot-line { font-size:0.7rem; opacity:0; animation:fadeIn 0.6s forwards; }
+.boot-line:nth-child(2) { animation-delay:1s; }
+.boot-line:nth-child(3) { animation-delay:1.6s; }
+.boot-line:nth-child(4) { animation-delay:2.2s; }
+.boot-prompt { font-size:0.65rem; margin-top:1rem; opacity:0; animation:fadeIn 1s forwards 2.8s; }
+
+/* ---------------- HEADER ---------------- */
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 1.25rem;
+  opacity:0;
+  animation:slideFadeIn 1s forwards 3.5s;
+}
+
+.title {
+  font-size:1.1rem;
+  letter-spacing:0.12em;
+  text-transform:uppercase;
+  position:relative;
+}
+
+.title::after {
+  content: attr(data-tooltip);
+  position:absolute;
+  bottom:-1.2rem;
+  left:0;
+  font-size:0.55rem;
+  opacity:0;
+  color:var(--muted);
+  transition:opacity 0.4s ease;
+}
+
+.title:hover::after { opacity:0.4; }
+
+#systemStatus { font-size:0.65rem; color:var(--muted); }
+
+/* ---------------- CARDS — SCATTERED ---------------- */
+.cards {
+  position: relative;
+  width: 100%;
+  height: 400px;
+  margin: 2rem auto;
+}
+
+.card {
+  position: absolute;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid var(--muted);
+  padding: 1rem;
+  width: 180px;
+  min-height: 160px;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  opacity:0;
+  transform: translateY(20px) rotate(0deg);
+  transition: transform 0.4s ease, box-shadow 0.3s ease, border-color 0.3s ease, background 0.3s ease;
+  animation: fadeInUp 0.8s forwards;
+}
+
+.card-witness { top:20px; left:10%; transform:rotate(-5deg); animation-delay:3.7s; }
+.card-system { top:60px; left:50%; transform:rotate(3deg); animation-delay:3.9s; }
+.card-assumption { top:150px; left:30%; transform:rotate(-2deg); animation-delay:4.1s; }
+.card-experiment { top:200px; left:70%; transform:rotate(4deg); animation-delay:4.3s; }
+
+.card:hover {
+  transform: scale(1.05);
+  box-shadow: 0 10px 20px rgba(0,255,213,0.35);
+  border-color: var(--accent);
+  background: rgba(125,249,255,0.1);
+}
+
+.glyph { font-size:1.6rem; margin-bottom:0.3rem; }
+.card-title { font-size:0.75rem; text-transform:uppercase; letter-spacing:0.08em; }
+.card-def { font-size:0.65rem; opacity:0.85; }
+.card-mantra { font-size:0.55rem; color:var(--muted); margin-top:auto; }
+
+/* ---------------- OUTPUT ---------------- */
+.readout { margin:2rem 1rem; padding-left:1rem; border-left:2px solid var(--accent); }
+#output { font-size:0.75rem; opacity:0; animation:fadeIn 1s forwards 4.5s; }
+
+/* ---------------- STUDIO RHYTHM ---------------- */
+.rhythm { margin:2rem 1rem; }
+.rhythm label { font-size:0.65rem; letter-spacing:0.1em; display:block; }
+.rhythm input[type="range"] { width:100%; margin:0.5rem 0; cursor:pointer; }
+.tempo-bar {
+  background: rgba(255,255,255,0.05);
+  height: 8px;
+  border-radius: 4px;
+  overflow: hidden;
+  margin-bottom:0.25rem;
+}
+#tempo-progress {
+  height:100%;
+  width:65%;
+  background: var(--accent);
+  border-radius:4px;
+  transition: width 0.3s ease, background 0.3s ease;
+}
+.tempo-labels { display:flex; justify-content:space-between; font-size:0.55rem; color:var(--muted); }
+
+/* ---------------- CALIBRATION DIALS ---------------- */
+.dials { margin:2rem 1rem; border-top:1px solid var(--muted); padding-top:1rem; }
+.dial { display:flex; align-items:center; gap:1rem; margin-top:0.5rem; }
+.dial label { width:80px; font-size:0.6rem; color:var(--muted); }
+.dial-value { min-width:25px; text-align:right; color:var(--accent-alt); transition:color 0.3s ease; }
+
+/* ---------------- HIDDEN MANTRAS ---------------- */
+#mantras {
+  position: fixed;
+  bottom:1rem;
+  left:1.25rem;
+  font-size:0.55rem;
+  color:var(--muted);
+  pointer-events:none;
+}
+.mantra { display:block; opacity:0; margin-top:0.3rem; transition: opacity 0.6s ease, color 0.4s ease; }
+.mantra.active { opacity:0.4; }
+.mantra.reveal { opacity:0.3; }
+
+.mantra:hover {
+  color: var(--accent);
+  opacity:0.7;
+}
+
+/* ---------------- ANIMATIONS ---------------- */
+@keyframes fadeIn { to { opacity:0.35; } }
+@keyframes fadeInUp { to { opacity:1; transform:translateY(0); } }
+@keyframes slideFadeIn { 0% { transform:translateY(-20px); opacity:0; } 100% { transform:translateY(0); opacity:1; } }
